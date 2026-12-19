@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARA 2498 · Word Chronicler · Calligraphy</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:'Trebuchet MS',Verdana,sans-serif;background:hsl(270,55%,10%);color:#eef6f8}
+header{padding:2rem 1.2rem 1rem;text-align:center;background:radial-gradient(ellipse at 50% -20%,hsl(270,80%,38%),transparent 65%)}
+.icon{font-size:3.2rem}h1{margin:.4rem 0;font-size:clamp(1.4rem,4vw,2.2rem)}#intro{opacity:.85;max-width:38rem;margin:auto}
+.langs{margin-top:1rem}.langs button,.tabs button{background:hsl(270,45%,20%);color:#fff;border:1px solid hsl(270,70%,55%);border-radius:999px;padding:.4rem 1rem;margin:.15rem;cursor:pointer;font:inherit}
+button.on{background:hsl(270,85%,45%)}main{max-width:56rem;margin:auto;padding:1rem}
+.tabs{text-align:center;margin-bottom:1rem}input[type=search],textarea{width:100%;padding:.7rem;border-radius:.6rem;border:1px solid hsl(270,40%,40%);background:hsl(270,40%,14%);color:#fff;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin-top:1rem}
+.card{background:hsl(270,45%,16%);border:1px solid hsl(270,50%,32%);border-radius:1rem;padding:1rem;line-height:1.5}
+body[data-v=lesson] .card{border-left:.4rem solid hsl(270,85%,55%)}
+body[data-v=chart] .card{border-radius:0;border-style:dashed}
+body[data-v=guide] .card{font-size:1.12rem;border-radius:2rem}
+body[data-v=beam] .card{box-shadow:0 0 1.2rem hsla(270,90%,60%,.25)}
+.star{background:none;border:none;font-size:1.2rem;cursor:pointer;float:right}
+.opt{display:block;width:100%;text-align:left;margin:.5rem 0;padding:.8rem;border-radius:.7rem;background:hsl(270,40%,18%);color:#fff;border:1px solid hsl(270,50%,38%);cursor:pointer;font:inherit}
+.opt.good{background:hsl(140,60%,28%)}.opt.bad{background:hsl(0,60%,32%)}
+footer{text-align:center;opacity:.75;padding:1.5rem;font-size:.9rem}footer a{color:hsl(270,90%,75%)}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+</style></head><body data-v="lesson">
+<header><div class="icon" id="icon"></div><h1 id="title"></h1><p id="intro"></p>
+<div class="langs" role="group" aria-label="Language">
+<button data-l="en">English</button><button data-l="pt">Português</button><button data-l="es">Español</button></div></header>
+<main><nav class="tabs">
+<button data-tab="explore" class="on"></button><button data-tab="quiz"></button><button data-tab="notes"></button></nav>
+<section id="tab-explore"><input type="search" id="q"><div id="depthwrap" hidden>
+<label id="depthlabel"></label> <input type="range" id="depth" min="1" max="4" value="4"></div>
+<div class="grid" id="facts"></div></section>
+<section id="tab-quiz" hidden><p><span id="scorelabel"></span>: <b id="score">0</b></p>
+<div id="quizbox"></div><p id="feedback" aria-live="polite"></p>
+<button class="opt" id="nextq"></button></section>
+<section id="tab-notes" hidden><textarea id="notes" rows="8"></textarea><p id="savenote"></p></section>
+</main><footer><p id="local"></p><p id="limits"></p>
+<p><a href="https://allyxzs.github.io/ara2499/" id="hublink"></a></p></footer>
+<script>
+const D={"num": 2498, "icon": "✒️", "title": {"en": "ARA 2498 · Word Chronicler · Calligraphy", "pt": "ARA 2498 · Cronista das Palavras · Caligrafia", "es": "ARA 2498 · Cronista de las Palabras · Caligrafía"}, "intro": {"en": "Learning calligraphy step by step, from the first word to fluent talk.", "pt": "Aprendendo caligrafia passo a passo, da primeira palavra à conversa fluente.", "es": "Aprendiendo caligrafía paso a paso, de la primera palabra a la conversación fluida."}, "ui": {"en": {"explore": "Explore", "quiz": "Quiz", "notes": "My notes", "search": "Search facts…", "fav": "Favourite", "score": "Score", "check": "Check answer", "next": "Next question", "correct": "Correct!", "wrong": "Not quite — the highlighted one is true.", "save": "Notes save automatically on this device.", "placeholder": "Write what you learned…", "local": "Local-first: everything stays in your browser. No account, no tracking.", "facts": "Field facts", "depth": "Root depth", "step": "Step", "hub": "ARA 24xx hub", "back": "All 24xx agents", "filter": "Filter by theme or number…", "limits": "Honest limits: a small curated fact set, not a full language course."}, "pt": {"explore": "Explorar", "quiz": "Quiz", "notes": "Minhas notas", "search": "Buscar fatos…", "fav": "Favorito", "score": "Pontos", "check": "Conferir resposta", "next": "Próxima pergunta", "correct": "Acertou!", "wrong": "Quase — a destacada é a verdadeira.", "save": "As notas salvam automaticamente neste aparelho.", "placeholder": "Escreva o que aprendeu…", "local": "Local-first: tudo fica no seu navegador. Sem conta, sem rastreamento.", "facts": "Fatos de campo", "depth": "Profundidade da raiz", "step": "Passo", "hub": "Hub ARA 24xx", "back": "Todos os agents 24xx", "filter": "Filtrar por tema ou número…", "limits": "Limites honestos: conjunto pequeno e curado de fatos, não é um curso completo de idiomas."}, "es": {"explore": "Explorar", "quiz": "Cuestionario", "notes": "Mis notas", "search": "Buscar datos…", "fav": "Favorito", "score": "Puntos", "check": "Comprobar respuesta", "next": "Siguiente pregunta", "correct": "¡Correcto!", "wrong": "Casi: la destacada es la verdadera.", "save": "Las notas se guardan automáticamente en este dispositivo.", "placeholder": "Escribe lo que aprendiste…", "local": "Local-first: todo queda en tu navegador. Sin cuenta, sin rastreo.", "facts": "Datos de campo", "depth": "Profundidad de la raíz", "step": "Paso", "hub": "Hub ARA 24xx", "back": "Todos los agentes 24xx", "filter": "Filtrar por tema o número…", "limits": "Límites honestos: un conjunto pequeño y curado de datos, no es un curso completo de idiomas."}}, "facts": {"en": ["Calligraphy turns handwriting into visual art.", "Chinese calligraphy is one of the oldest continuous art traditions.", "Arabic calligraphy flourished because images were restricted in sacred art.", "A broad nib makes thick and thin strokes by angle alone."], "pt": ["A caligrafia transforma a escrita à mão em arte visual.", "A caligrafia chinesa é uma das tradições de arte contínuas mais antigas.", "A caligrafia árabe floresceu porque imagens eram restritas na arte sacra.", "Uma pena larga faz traços grossos e finos só pelo ângulo."], "es": ["La caligrafía convierte la escritura a mano en arte visual.", "La caligrafía china es una de las tradiciones artísticas continuas más antiguas.", "La caligrafía árabe floreció porque las imágenes estaban restringidas en el arte sacro.", "Una plumilla ancha hace trazos gruesos y finos solo por el ángulo."]}, "others": {"en": ["Spanish is the second most spoken native language in the world.", "German builds long compound words by joining smaller ones.", "Libras is the Brazilian Sign Language, recognised by law since 2002."], "pt": ["O espanhol é a segunda língua materna mais falada do mundo.", "O alemão forma palavras compostas longas juntando palavras menores.", "A Libras é a Língua Brasileira de Sinais, reconhecida por lei desde 2002."], "es": ["El español es la segunda lengua materna más hablada del mundo.", "El alemán forma palabras compuestas largas uniendo palabras menores.", "Libras es la lengua de señas brasileña, reconocida por ley desde 2002."]}},K="ara"+D.num+"-";
+let lang=localStorage.getItem(K+"lang")||"en",score=+localStorage.getItem(K+"score")||0,qi=0;
+const $=id=>document.getElementById(id);
+function favs(){try{return JSON.parse(localStorage.getItem(K+"favs")||"[]")}catch(e){return[]}}
+function render(){const u=D.ui[lang];document.documentElement.lang=lang==="pt"?"pt-BR":lang;
+$("icon").textContent=D.icon;$("title").textContent=D.title[lang];$("intro").textContent=D.intro[lang];
+document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
+document.querySelectorAll(".tabs button").forEach(b=>b.textContent=u[b.dataset.tab]);
+$("q").placeholder=u.search;$("scorelabel").textContent=u.score;$("score").textContent=score;
+$("nextq").textContent=u.next;$("notes").placeholder=u.placeholder;$("savenote").textContent=u.save;
+$("local").textContent=u.local;$("limits").textContent=u.limits;$("hublink").textContent=u.hub;
+$("depthlabel").textContent=u.depth;$("depthwrap").hidden=document.body.dataset.v!=="depth";
+const q=$("q").value.toLowerCase(),max=+$("depth").value,f=favs();
+$("facts").innerHTML="";D.facts[lang].forEach((t,i)=>{if(i>=max||(q&&!t.toLowerCase().includes(q)))return;
+const c=document.createElement("article");c.className="card";
+const s=document.createElement("button");s.className="star";s.textContent=f.includes(i)?"★":"☆";
+s.title=u.fav;s.onclick=()=>{let a=favs();a=a.includes(i)?a.filter(x=>x!==i):[...a,i];
+localStorage.setItem(K+"favs",JSON.stringify(a));render()};
+const p=document.createElement("p");p.textContent=(document.body.dataset.v==="lesson"?u.step+" "+(i+1)+": ":"")+t;
+c.append(s,p);$("facts").append(c)});quiz()}
+function quiz(){const u=D.ui[lang],trueFact=D.facts[lang][qi%D.facts[lang].length];
+let opts=[trueFact,...D.others[lang]];opts=opts.map((t,i)=>[((i*7+qi*3)%5),t]).sort().map(x=>x[1]);
+$("quizbox").innerHTML="";const h=document.createElement("h2");h.textContent=u.facts+" — ?";
+$("quizbox").append(h);opts.forEach(t=>{const b=document.createElement("button");b.className="opt";
+b.textContent=t;b.onclick=()=>{const ok=t===trueFact;b.classList.add(ok?"good":"bad");
+if(ok){score++;localStorage.setItem(K+"score",score);$("score").textContent=score}
+$("feedback").textContent=ok?u.correct:u.wrong;
+[...$("quizbox").querySelectorAll(".opt")].forEach(o=>{o.disabled=true;if(o.textContent===trueFact)o.classList.add("good")})};
+$("quizbox").append(b)})}
+document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>{lang=b.dataset.l;localStorage.setItem(K+"lang",lang);render()});
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
+["explore","quiz","notes"].forEach(t=>$("tab-"+t).hidden=t!==b.dataset.tab)});
+$("q").oninput=render;$("depth").oninput=render;$("nextq").onclick=()=>{qi++;$("feedback").textContent="";quiz()};
+$("notes").value=localStorage.getItem(K+"notes")||"";
+$("notes").oninput=e=>localStorage.setItem(K+"notes",e.target.value);
+render();
+</script></body></html>
